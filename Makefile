@@ -7,11 +7,11 @@
 
 TAG_BASE ?= paularlott
 CACHE_TAG_BASE ?= $(TAG_BASE)
-FRANKENPHP_VERSION ?= 1.14.0
+FRANKENPHP_VERSION ?= 1.14.1
 # Go toolchain for the FrankenPHP/Scriptling build (GOTOOLCHAIN=go<version>:
 # used exactly, never switched by a dependency)
 GO_VERSION ?= 1.27.4
-SCRIPTLING_VERSION ?= v0.44.0
+SCRIPTLING_VERSION ?= v0.45.3
 PHP_VERSIONS ?= 8.6.0 8.5.13 8.4.28
 PHP_VERSION := $(firstword $(PHP_VERSIONS))
 # The newest PHP line gets the floating `latest` tag.

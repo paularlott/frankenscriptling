@@ -401,9 +401,9 @@ purpose. Override any variable via the environment, a local `.env` file
 | -------------------- | --------------------- | ----------------------------------------------------------- |
 | `TAG_BASE`           | `paularlott`          | Registry/namespace for image tags                           |
 | `CACHE_TAG_BASE`     | `$(TAG_BASE)`         | Registry for the build cache                                |
-| `FRANKENPHP_VERSION` | `1.14.0`              | FrankenPHP version                                          |
+| `FRANKENPHP_VERSION` | `1.14.1`              | FrankenPHP version                                          |
 | `GO_VERSION`         | `1.27.4`              | Go toolchain the binary is built with (`GOTOOLCHAIN`)       |
-| `SCRIPTLING_VERSION` | `v0.44.0`             | Scriptling version                                          |
+| `SCRIPTLING_VERSION` | `v0.45.3`             | Scriptling version                                          |
 | `PHP_VERSIONS`       | `8.6.0 8.5.13 8.4.28` | Space-separated PHP versions (built in parallel)            |
 | `VERSION`            | from git              | Image version: the tag on HEAD (`v1.2.3` becomes `1.2.3`)   |
 
