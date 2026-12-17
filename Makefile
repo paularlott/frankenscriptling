@@ -7,12 +7,12 @@
 
 TAG_BASE ?= paularlott
 CACHE_TAG_BASE ?= $(TAG_BASE)
-FRANKENPHP_VERSION ?= 1.14.1
+FRANKENPHP_VERSION ?= 1.14.2
 # Go toolchain for the FrankenPHP/Scriptling build (GOTOOLCHAIN=go<version>:
 # used exactly, never switched by a dependency)
 GO_VERSION ?= 1.27.5
 SCRIPTLING_VERSION ?= v0.46.2
-PHP_VERSIONS ?= 8.6.0 8.5.13 8.4.28
+PHP_VERSIONS ?= 8.6.1 8.5.14 8.4.29
 PHP_VERSION := $(firstword $(PHP_VERSIONS))
 # The newest PHP line gets the floating `latest` tag.
 PHP_LATEST := $(lastword $(shell printf '%s\n' $(PHP_VERSIONS) | sort -V))
@@ -109,7 +109,7 @@ list:
 	docker buildx bake --list=targets
 
 .PHONY: frankenscriptling-%
-## Build and push a specific PHP version of the release and its builder (e.g. make frankenscriptling-8.6.0 or frankenscriptling-8-6-0)
+## Build and push a specific PHP version of the release and its builder (e.g. make frankenscriptling-8.6.1 or frankenscriptling-8-6-1)
 frankenscriptling-%: check-release
 	docker buildx bake $(BAKE_FLAGS) frankenscriptling-$(subst .,-,$*) frankenscriptling-builder-$(subst .,-,$*)
 
