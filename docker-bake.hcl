@@ -69,9 +69,24 @@ variable "REVISION" {
 # Helper functions
 # =============================================================================
 
-function "cache_base" {
-  params = []
-  result = CACHE_TAG_BASE == "" ? TAG_BASE : CACHE_TAG_BASE
+# The registry build cache. Without CACHE_TAG_BASE only the local cache is used.
+function "cache_from" {
+  params = [php]
+  result = CACHE_TAG_BASE == "" ? [] : [{
+    type = "registry"
+    ref  = "${CACHE_TAG_BASE}/frankenscriptling:buildcache-php${php}"
+  }]
+}
+
+function "cache_to" {
+  params = [php]
+  result = CACHE_TAG_BASE == "" ? [] : [{
+    type              = "registry"
+    ref               = "${CACHE_TAG_BASE}/frankenscriptling:buildcache-php${php}"
+    mode              = "max"
+    "oci-media-types" = true
+    "image-manifest"  = true
+  }]
 }
 
 function "major_minor" {
@@ -163,17 +178,8 @@ target "frankenscriptling" {
     is_release() && php == PHP_LATEST ? ["${TAG_BASE}/frankenscriptling:latest"] : [],
   )
 
-  cache-from = [{
-    type = "registry"
-    ref  = "${cache_base()}/frankenscriptling:buildcache-php${php}"
-  }]
-  cache-to = [{
-    type              = "registry"
-    ref               = "${cache_base()}/frankenscriptling:buildcache-php${php}"
-    mode              = "max"
-    "oci-media-types" = true
-    "image-manifest"  = true
-  }]
+  cache-from = cache_from(php)
+  cache-to   = cache_to(php)
 }
 
 # The builder stage: libphp, xcaddy, the prepared extension source and
@@ -218,8 +224,5 @@ target "frankenscriptling-builder" {
     is_release() && php == PHP_LATEST ? ["${TAG_BASE}/frankenscriptling:builder"] : [],
   )
 
-  cache-from = [{
-    type = "registry"
-    ref  = "${cache_base()}/frankenscriptling:buildcache-php${php}"
-  }]
+  cache-from = cache_from(php)
 }

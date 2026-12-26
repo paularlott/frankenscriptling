@@ -6,7 +6,8 @@
 # =============================================================================
 
 TAG_BASE ?= paularlott
-CACHE_TAG_BASE ?= $(TAG_BASE)
+# Registry namespace for the build cache, empty uses only the local cache
+CACHE_TAG_BASE ?=
 FRANKENPHP_VERSION ?= 1.14.3
 # Go toolchain for the FrankenPHP/Scriptling build (GOTOOLCHAIN=go<version>:
 # used exactly, never switched by a dependency)

@@ -400,7 +400,7 @@ purpose. Override any variable via the environment, a local `.env` file
 | Variable             | Default               | Description                                                 |
 | -------------------- | --------------------- | ----------------------------------------------------------- |
 | `TAG_BASE`           | `paularlott`          | Registry/namespace for image tags                           |
-| `CACHE_TAG_BASE`     | `$(TAG_BASE)`         | Registry for the build cache                                |
+| `CACHE_TAG_BASE`     | empty                 | Registry for the build cache. Empty uses the local cache only |
 | `FRANKENPHP_VERSION` | `1.14.3`              | FrankenPHP version                                          |
 | `GO_VERSION`         | `1.27.5`              | Go toolchain the binary is built with (`GOTOOLCHAIN`)       |
 | `SCRIPTLING_VERSION` | `v0.46.2`             | Scriptling version                                          |
